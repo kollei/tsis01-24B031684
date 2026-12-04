@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph host["InfinityFree static host"]
+        files["htdocs · deployed files"]
+    end
+    subgraph browser["Visitor’s browser"]
+        page["Semantic page and metadata"]
+        styles["Responsive stylesheet"]
+        controller["Language controller"]
+        copy["Local language dictionaries"]
+        anchors["Section anchors and skip link"]
+        controls["Language buttons"]
+        sections["Eight profile content sections"]
+
+        styles -->|layouts and focuses| page
+        page --- anchors
+        page --- controls
+        page --- sections
+        anchors -->|native fragment navigation| sections
+        controls -->|choose kk, ru or en| controller
+        copy -->|translated strings| controller
+        controller -->|update text and metadata| page
+        controller -->|selected state| controls
+    end
+    files -->|HTTPS static responses| page
+    files --> styles
+    files --> controller

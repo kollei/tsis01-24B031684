@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as Portfolio page
+    participant Switcher as Language controller
+    participant Dictionary as Local language dictionaries
+
+    Visitor->>Page: Open portfolio with an optional fragment
+    Page-->>Visitor: Show the English page and resolve the anchor
+    Visitor->>Page: Activate Kazakh, Russian or English
+    Page->>Switcher: Provide selected language code
+    Switcher->>Dictionary: Read the corresponding strings
+    Dictionary-->>Switcher: Copy, labels and metadata
+    Switcher->>Page: Update copy, title, description, root lang and button state
+    Note over Page,Switcher: The current URL fragment is retained
+    Page-->>Visitor: Render selected language at the existing section

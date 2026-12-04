@@ -1,0 +1,28 @@
+flowchart TB
+    header["Header · Field Notes wordmark or title   |   Section navigation   |   KK · RU · EN"]
+    subgraph hero["Introduction · full-width hero"]
+        direction LR
+        opening["Short introduction<br/>KBTU and portfolio context<br/>Link to project or study"]
+        panel["Visual panel<br/>Academic or project context"]
+        opening ~~~ panel
+    end
+    subgraph study["Study and activities"]
+        direction LR
+        education["Education<br/>KBTU, major and previous school"]
+        subjects["Selected subjects<br/>Learning evidence"]
+        activities["Activities<br/>Interests and achievements"]
+        education ~~~ subjects ~~~ activities
+    end
+    subgraph work["Work and next steps"]
+        direction LR
+        projects["Projects<br/>Description and available evidence"]
+        plans["Plans<br/>Study or career direction"]
+        projects ~~~ plans
+    end
+    subgraph footer["Closing information"]
+        direction LR
+        contact["Contact<br/>Public professional channel or availability"]
+        privacy["Privacy<br/>Summary of data handling"]
+        contact ~~~ privacy
+    end
+    header ~~~ hero ~~~ study ~~~ work ~~~ footer
