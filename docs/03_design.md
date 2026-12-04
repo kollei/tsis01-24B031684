@@ -11,7 +11,7 @@ The page structure has clearly defined responsibilities:
 - `src/styles.css` provides visual hierarchy, flexible layout and visible focus. Narrow viewports stack or wrap controls and content in the document's reading order.
 - `src/app.js` updates text and accessible labels, changes the root `lang` value, updates document metadata and exposes the current choice on the language controls.
 - `src/content.js` provides equivalent titles, navigation labels and section copy keyed independently of the CSS styling.
-- The contact and privacy areas describe the actual available channel and data practices. A professional link may be added when approved by the student.
+- The contact and privacy areas describe channel availability and data practices. The student chose to leave public contact information off the site.
 
 [Component diagram](diagrams/components.mmd)
 
@@ -36,7 +36,7 @@ A desktop view places headline and project context in a shared top region, then 
 | Single semantic page using stable fragments | All required sections share one language picker and keep their location across a switch. Navigation works using native anchor behavior. | The document contains the full profile in one scroll. Larger profiles may need index links and eventually their own pages. |
 | Local language dictionaries with default English HTML | An InfinityFree static upload can render English immediately, and switching uses no network or back-end logic. | The default HTML and the language dictionary entries must remain aligned when editing. The alternate languages require JavaScript. |
 | Static files with plain HTML, CSS and JavaScript | The deployed source is simple to inspect, copy to the host and roll back. First paint does not depend on a framework or a font CDN. | Layout consistency, focus behavior and translation completeness need explicit review and browser checks. |
-| Add only a verified public professional contact channel | Avoids accepting or storing visitors' messages and protects the student's private contact information. | The visitor cannot initiate contact from the site until an approved channel is supplied. |
+| Use a contact availability statement | Reflects the student's privacy choice and avoids accepting or storing visitors' messages. | Visitors have no way to initiate contact through the site. |
 
 ## Reuse and storage
 

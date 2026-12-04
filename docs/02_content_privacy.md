@@ -6,22 +6,22 @@ Field Notes is an English, Kazakh and Russian course portfolio. The Lesson 14 br
 
 | Section | English (`en`) | Қазақша (`kk`) | Русский (`ru`) | Source and publication status |
 | --- | --- | --- | --- | --- |
-| Introduction | Field Notes | Жұмыс жазбалары | Рабочие заметки | Original introduction to the TSIS #01 software engineering portfolio. A display name requires student confirmation. |
-| Education | Education | Білім | Образование | The brief identifies KBTU as the course context. The student's major and previous school require confirmation. |
-| Subjects | Learning portfolio | Оқу портфолиосы | Учебное портфолио | Use project topics evidenced by source and documentation. A list of completed subjects requires confirmation. |
-| Activities | Activities | Іс-шаралар | Активности | Project activities can be described from the evidence. Personal interests, achievements and extracurricular activities require confirmation. |
-| Projects | Projects | Жобалар | Проекты | The original TSIS #01 portfolio and its documented workflow. Links require a verified public destination. |
-| Plans | Next steps | Келесі қадамдар | Следующие шаги | Project next steps can be listed. Personal study and career plans require confirmation. |
-| Contact | Contact | Байланыс | Контакты | A student-approved professional channel is pending. Only its public-facing link and label belong on the website. |
-| Privacy | Privacy | Құпиялық | Конфиденциальность | Describe first-party behavior as implemented. Any external professional platform is governed by its own privacy practices. |
+| Introduction | Balapash Aslan · Field Notes | Balapash Aslan · Дала жазбалары | Balapash Aslan · Полевые заметки | The student approved the published name. The site introduces the TSIS #01 project in each language. |
+| Education | Education · Computer Science · School No. 67 | Білім · Компьютерлік ғылымдар · № 67 мектеп | Образование · Компьютерные науки · Школа № 67 | The student confirmed KBTU, Computer Science and School No. 67. |
+| Subjects | Selected learning | Оқу тақырыптары | Учебные темы | Requirements, UML and release testing evidenced by the project. The student requested omission of additional personal details. |
+| Activities | Activities and achievements | Іс-шаралар мен жетістіктер | Мероприятия и достижения | The section describes the coursework focus. The student requested omission of personal interests and achievements. |
+| Projects | Project | Жоба | Проект | The original TSIS #01 portfolio and its documented workflow. The same-page project link is active. |
+| Plans | Next steps | Келесі қадамдар | Следующие шаги | The next public-release checks and visitor walkthrough. Personal study or career plans are omitted. |
+| Contact | Contact | Байланыс | Связь | The student requested omission of contact details. Each locale states that a public contact link is unavailable. |
+| Privacy | Privacy | Құпиялық | Конфиденциальность | The site keeps the language choice only while the page is open and starts in English on a fresh load. It uses no accounts, forms or analytics. Any external professional platform is governed by its own privacy practices. |
 
 ## Publication decisions
 
 | Classification | Details and handling |
 | --- | --- |
-| Public | Course and university context, the purpose and features of the original website, and project activities supported by the source or testing evidence. An approved display name, major, previous school, completed subjects, activities, achievements, future plans and professional link can be added after checking accuracy and the student's publication preferences. |
-| Private | Student contact information, home address, grades, personal documents, private photographs, credentials and account recovery details stay out of the website and public project evidence. The course specifies submission metadata separately, including full name, student ID and group. Use the official form and required submission metadata only with confirmed values, keeping them out of the site copy, screenshots and example records. |
-| Omitted | Unconfirmed biography, claims about awards or completed courses, other people's details, third-party certificates, stock photographs and embedded social widgets. No permission from another person is assumed. |
+| Public | Course and university context, the purpose and features of the original website, and project activities supported by the source or testing evidence. The approved profile identifies Balapash Aslan, KBTU Computer Science, and School No. 67. |
+| Private | Student contact information, home address, grades, personal documents, private photographs, credentials and account recovery details stay out of the website and public project evidence. The approved display name appears on the site. Student ID and group belong in required submission metadata only and stay out of the website and site screenshots. |
+| Omitted | Personal information beyond the approved profile, including public contact and details about completed subjects, awards, extracurricular activities and career plans. Also omit other people’s details, third-party certificates, stock photographs and embedded social widgets. No permission from another person is assumed. |
 
 ## Assets and permissions
 
@@ -37,7 +37,7 @@ Field Notes is an English, Kazakh and Russian course portfolio. The Lesson 14 br
 
 | Risk | Control and verification |
 | --- | --- |
-| Oversharing | Use a student-approved display name and public contact destination. Inspect site files, documentation, exported screenshots and repository history for identifying details outside the required submission metadata. |
+| Oversharing | Use the student-approved display name and education details. The student chose to withhold contact information. Inspect site files, documentation, exported screenshots and repository history for identifying details outside the required submission metadata. |
 | Copyright | Prefer the original visual treatment and local assets. Record the source, owner and license of anything reused. Obtain publication permission for another person's information or likeness. |
 | False claims | Match technical claims to the release and its evidence. Ask the student to verify academic history, achievements, interests and plans before adding them. Missing details stay out of the public copy until verified. |
 | Bias or errors in AI-generated copy | Use neutral phrasing that avoids assuming identity, experiences or language preferences. Compare Kazakh, Russian and English messages for meaning, complete translation and consistent technical terms. The student reviews personal wording in every language before launch. |
@@ -45,4 +45,4 @@ Field Notes is an English, Kazakh and Russian course portfolio. The Lesson 14 br
 
 ## Contact method
 
-Use one HTTPS link to a professional profile or messaging channel after the student approves it and confirms visitors can reach it. A public contact link avoids collecting messages or exposing a personal email address or phone number in the portfolio. The draft has no submitted contact method while the destination is pending. Test the final link in each language and confirm the privacy statement describes any local language preference storage used by the published site.
+The student chose to omit public contact details. The contact block makes this clear in each language. A future revision could use an owner-approved HTTPS professional link, with message handling on that service.

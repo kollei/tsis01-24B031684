@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Field Notes documents a KBTU software engineering course project and the decisions behind it.">
-  <title>Field Notes | Software engineering portfolio</title>
+  <meta name="description" content="Balapash Aslan’s KBTU portfolio documents a software engineering course project and the decisions behind it.">
+  <title>Balapash Aslan | Field Notes</title>
   <link rel="stylesheet" href="styles.css">
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
@@ -13,28 +13,34 @@
   <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
   <header class="site-header">
     <div class="container header-layout">
-      <a class="brand" href="#top" data-copy="brand">Field Notes</a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span data-copy="brand">Field Notes</span></a>
       <nav class="site-nav" aria-label="Main navigation" data-label="navigation">
         <a href="#education" data-copy="navEducation">Education</a>
         <a href="#subjects" data-copy="navSubjects">Learning</a>
         <a href="#projects" data-copy="navProjects">Project</a>
         <a href="#contact" data-copy="navContact">Contact</a>
       </nav>
-      <div class="languages" role="group" aria-label="Website language" data-label="language">
-        <button type="button" data-testid="lang-kk" data-locale="kk" lang="kk" aria-pressed="false">Қазақша</button>
-        <button type="button" data-testid="lang-ru" data-locale="ru" lang="ru" aria-pressed="false">Русский</button>
-        <button type="button" data-testid="lang-en" data-locale="en" lang="en" aria-pressed="true">English</button>
+      <div>
+        <p class="language-status">Language switching is unavailable. This page is in English.</p>
+        <div class="languages" role="group" aria-label="Website language" data-label="language" hidden>
+          <button type="button" data-testid="lang-kk" data-locale="kk" lang="kk" aria-pressed="false">Қазақша</button>
+          <button type="button" data-testid="lang-ru" data-locale="ru" lang="ru" aria-pressed="false">Русский</button>
+          <button type="button" data-testid="lang-en" data-locale="en" lang="en" aria-pressed="true">English</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" id="intro" data-section="intro" aria-labelledby="intro-title">
-      <div class="container">
-        <p class="eyebrow" data-copy="introLabel">KBTU · SOFTWARE ENGINEERING</p>
-        <h1 id="intro-title" data-copy="introTitle">Field Notes</h1>
-        <p class="intro-text" data-copy="introText">An engineering portfolio built around a KBTU course project. Explore how a brief became a multilingual website, from the first requirements to browser testing.</p>
-        <a class="project-link" href="#projects" data-copy="introLink">Explore the project</a>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow" data-copy="introLabel">KBTU · SOFTWARE ENGINEERING</p>
+          <h1 id="intro-title" data-copy="introTitle">Balapash Aslan</h1>
+          <p class="intro-text" data-copy="introText">I study Computer Science at KBTU. This portfolio follows a software engineering course project from its first requirements to browser testing.</p>
+          <a class="project-link" href="#projects"><span data-copy="introLink">Explore the project</span><span class="jump-icon" aria-hidden="true"></span></a>
+        </div>
+        <img class="hero-art" src="assets/field-contours.webp" width="1080" height="880" alt="" fetchpriority="high">
       </div>
     </section>
 
@@ -42,7 +48,10 @@
       <section class="card" id="education" data-section="education" aria-labelledby="education-title">
         <h2 id="education-title" data-copy="educationTitle">Education</h2>
         <h3 data-copy="educationName">Kazakh-British Technical University</h3>
-        <p data-copy="educationText">This portfolio was created for the Software Engineering course at KBTU.</p>
+        <dl class="education-details">
+          <div><dt data-copy="majorLabel">Major</dt><dd data-copy="majorName">Computer Science</dd></div>
+          <div><dt data-copy="schoolLabel">Previous school</dt><dd data-copy="schoolName">School No. 67</dd></div>
+        </dl>
       </section>
 
       <section class="card" id="subjects" data-section="subjects" aria-labelledby="subjects-title">
@@ -60,7 +69,7 @@
         <p data-copy="activitiesText">This edition focuses on the coursework and the portfolio itself.</p>
       </section>
 
-      <section class="card" id="projects" data-section="projects" aria-labelledby="projects-title">
+      <section class="card featured-card" id="projects" data-section="projects" aria-labelledby="projects-title">
         <h2 id="projects-title" data-copy="projectsTitle">Project</h2>
         <h3 data-copy="projectName">Field Notes website</h3>
         <p data-copy="projectText">This page is the working example. It offers the same content in Kazakh, Russian and English, with responsive layouts and keyboard navigation.</p>

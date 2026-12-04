@@ -1,6 +1,6 @@
 # Field Notes — TSIS #01
 
-Field Notes is a KBTU software engineering course portfolio. It presents the website project and its engineering evidence in Kazakh, Russian, and English. This local draft uses course and project facts that can be verified. The student profile and publication details are pending confirmation.
+Field Notes is Balapash Aslan’s KBTU software engineering course portfolio. It presents the website project in Kazakh, Russian, and English and includes the approved education profile. Personal details beyond that profile are omitted at the student’s request.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Open `http://localhost:3000/` in a browser. No build, package installation, data
 | `docs/evidence/` | Initial implementation prompt, first prototype, and test evidence |
 | `ai/` | AI prompts, complete recorded responses, and evaluations |
 | `submission/` | Report, source links, AI evidence, demo details, and presentation |
-| `submission.json` | Submission metadata. The final release requires student and publication details. |
+| `submission.json` | Student and assignment metadata. Publication URLs remain pending. |
 | `LICENSES.md` | Asset provenance and development tools |
 
 ## Acceptance criteria
@@ -31,4 +31,4 @@ Keep all eight content sections and all three language buttons discoverable. Swi
 
 ## Release status
 
-The public GitHub repository, InfinityFree deployment, `v1.0` release, and Microsoft Forms response remain pending. See [deployment notes](docs/06_deployment.md) for the release sequence and [testing notes](docs/04_testing.md) for observed results.
+The local repository and site are prepared for owner-managed release. The public GitHub repository, InfinityFree deployment, and final `v1.0` tag require publication URLs and hosted verification. See [deployment notes](docs/06_deployment.md) for the release sequence and [testing notes](docs/04_testing.md) for observed results.
