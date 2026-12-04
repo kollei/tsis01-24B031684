@@ -1,0 +1,43 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can select Kazakh, Russian, or English on the main page and read complete localized copy, interface labels and metadata.",high,1
+FR-02,FR,,Switching languages preserves the current navigation fragment and section context.,high,1
+FR-03,FR,,"The introduction and education section identify KBTU and display verified, approved student identity, major and previous school when available.",high,1
+FR-04,FR,,The site presents accurate completed subjects or selected learning evidence with descriptions.,high,1
+FR-05,FR,,"The site provides an activities section for approved extracurricular activities, interests and achievements.",high,1
+FR-06,FR,,"The projects section describes demonstrable work and includes only safe, relevant evidence links when available.",high,1
+FR-07,FR,,The site provides a dedicated section for student-approved study or career plans.,high,1
+FR-08,FR,,The contact section offers a verified public professional channel when supplied and states availability otherwise.,high,1
+FR-09,FR,,The privacy section describes data handling and contact behavior in each language.,high,1
+FR-10,FR,,Section navigation and the keyboard skip link lead to stable anchors on the main page.,high,1
+FR-11,FR,,The default English page and native section navigation remain usable with JavaScript disabled.,medium,2
+FR-12,FR,,"The repository records requirements, decisions, test results, AI evidence and release status using the supplied directory and file names.",high,2
+NFR-01,NFR,,The page fits a viewport of 375 CSS pixels without horizontal scrolling and remains usable on desktop.,high,1
+NFR-02,NFR,,"The page uses semantic landmarks, a meaningful title, correct language metadata, visible keyboard focus and descriptive text alternatives for images.",high,1
+NFR-03,NFR,,"The portfolio contains no private identifiers, home address, phone, grades, private documents, or third-party personal information without permission.",high,1
+NFR-04,NFR,,"The public deployment and its resources use HTTPS. Source contains no credentials, external behavioral tracking, account flows, or form submissions.",high,2
+NFR-05,NFR,,"The initial page and language controls require only the small static first-party file set, with no runtime libraries or third-party requests.",medium,2
+NFR-06,NFR,,The core page remains readable when the optional language script fails to load.,medium,2
+NFR-07,NFR,,"Use UTF-8 and keep layout, styles and translations in clear locations. Record the editable design and release instructions in the repository.",medium,2
+NFR-08,NFR,,Core page and language interactions are consistent across tested desktop browser engines and mobile viewport sizes.,high,2
+US-01,US,FR-01,"As a multilingual visitor, I want to choose my reading language so that I can understand the whole portfolio.",high,1
+AC-01,AC,US-01,"Given the English page, When I choose Kazakh, Then all essential content, controls and metadata are in Kazakh and the root language is kk.",high,1
+AC-02,AC,US-01,"Given any other reading language, When I choose Russian, Then all essential content, controls and metadata are in Russian and the root language is ru.",high,1
+AC-03,AC,US-01,"Given a fresh visit or an active non-English language, When I open the page or select English, Then essential copy and metadata are English and the root language is en.",high,1
+US-02,US,FR-10,"As an instructor, I want direct navigation to the student’s work so that I can inspect the relevant evidence quickly.",high,1
+AC-04,AC,US-02,"Given the portfolio, When I use section navigation and follow any supplied evidence link, Then the requested section is reached and all published evidence links lead to their declared destinations.",high,1
+US-03,US,FR-01,"As a mobile visitor, I want readable content and reachable controls so that I can browse without zooming or sideways scrolling.",high,1
+AC-05,AC,US-03,"Given a 375-pixel viewport, When I view the page and choose each language, Then there is no horizontal scrolling and the controls and section text remain available.",high,1
+US-04,US,FR-10,"As a keyboard-only visitor, I want to skip navigation and reach every control so that I can use the site without a pointer.",high,1
+AC-06,AC,US-04,"Given a fresh page, When I navigate by Tab and activate the skip link and a language button by keyboard, Then focus is visible, the link targets the main content, and the language selection is exposed programmatically.",high,1
+US-05,US,FR-03,"As the student, I want control over the facts made public so that the page represents my education truthfully.",high,1
+AC-07,AC,US-05,"Given the content inventory, When I compare all profile sections with approved facts and evidence, Then any published claim is supported and absent facts are omitted or clearly disclosed as unavailable without exposing private data.",high,1
+US-06,US,FR-08,"As a visitor, I want to understand how to get in touch and how the website handles data.",high,1
+AC-08,AC,US-06,"Given the contact and privacy sections, When I read them in each language, Then I see either an approved professional contact channel or an explicit availability statement and can read what data collection and storage the site performs.",high,1
+US-07,US,FR-01,"As a remote visitor, I want the public site to work in my browser so that I can see the same portfolio over HTTPS.",high,2
+AC-09,AC,US-07,"Given the published InfinityFree URL, When I open it with the supported browser engines and desktop and mobile viewports, Then it loads over HTTPS, language switching works, and assets and essential links load without mixed content.",high,2
+US-08,US,FR-11,"As a visitor with JavaScript blocked, I want to read the page and use section links so that I still get the core content.",medium,2
+AC-10,AC,US-08,"Given JavaScript is blocked, When I open the site and follow section links, Then the English portfolio is readable and its native anchors work.",medium,2
+US-09,US,FR-02,"As a multilingual visitor reading a section, I want to switch language without losing my place.",high,1
+AC-11,AC,US-09,"Given a bookmarked section fragment, When I choose another language, Then the fragment remains unchanged and the corresponding section remains available.",high,1
+US-10,US,FR-12,"As the student maintaining the portfolio, I want to locate all copy and evidence so that I can verify changes.",medium,2
+AC-12,AC,US-10,"Given the repository, When I inspect its source and documents, Then I can locate content, design, results and release records and trace each criterion to a test or a documented execution gap.",medium,2
