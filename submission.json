@@ -1,0 +1,17 @@
+{
+  "student_id": "24B031684",
+  "full_name": "Balapash Aslan",
+  "group": "Tue, 13 - 16",
+  "site_url": "",
+  "repo_url": "",
+  "release_tag": "v1.0",
+  "vibe_platform": "OpenAI Codex",
+  "vibe_project_url": "",
+  "languages": ["kk", "ru", "en"],
+  "has_auth": false,
+  "known_limitations": [
+    "Only the approved name, major and previous school appear in the personal profile. Personal interests, activities, achievements, future career plans and public contact are omitted at the student's request.",
+    "InfinityFree deployment and hosted checks pending.",
+    "Independent manual testing and teacher supervision feedback pending."
+  ]
+}

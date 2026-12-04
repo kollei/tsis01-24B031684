@@ -1,0 +1,36 @@
+# Testing, security and quality
+
+## Execution scope
+
+The site was served from `src/` on the Cloud computer through a loopback Python HTTP server. Playwright drove Chromium 156.0.8078.79 and Firefox 153.0. Both engines exercised Kazakh, Russian and English at 1440 CSS pixels and 375 CSS pixels. The 375-pixel Chromium checks measured the document width and inspected headings for clipping. Each locale check covered the eight required content sections, navigation, page title, description and root language.
+
+The [test register](tests.csv) records actual and expected outcomes, run date and evidence. All twelve acceptance criteria have a matching entry. Twenty-one local checks passed. The public HTTPS prerequisite check, T-09, is recorded as FAIL because no InfinityFree deployment was performed for this local delivery. Its hosted browser checks were not executed. The local browser logs and images show the development copy.
+
+| Evidence | What it records |
+| --- | --- |
+| [Browser results](evidence/browser-results.txt) | Outcome and observation for every test, including the launch gap. |
+| [English desktop](evidence/desktop-en.png) | Desktop home page and language controls after loading the local site. |
+| [Kazakh mobile](evidence/mobile-kk.png) | Kazakh text and language controls at 375 CSS pixels. |
+| [Russian mobile](evidence/mobile-ru-projects.png) | Russian project section at 375 CSS pixels. |
+
+## Accessibility and usability
+
+T-06 used keyboard events to tab to the visible skip link, move focus to the main landmark, then tab to the Kazakh button and activate it. The selected language updated the root language and the button's programmatic pressed state. T-14 ran axe-core 4.11.1 checks tagged WCAG 2.0 or 2.1 A and AA against the desktop English page. Browser automation covers the listed rules and interactions. A second person's independent walkthrough remains pending. The record includes no fabricated participant, feedback or teacher approval.
+
+## Defect and correction
+
+In the preserved first output, blocking `content.js` while leaving `app.js` enabled made the visible language controls throw a reference error when activated. The revised page shows the default English fallback until the script verifies the catalog and required translation keys. T-18 retested a missing catalog. T-20 simulated a catalog missing one required key. T-22 tested a required value containing only whitespace. The selector stayed hidden, the English page and section links still worked, and the browser reported no script error in all three cases. T-10 and T-16 also covered disabled JavaScript and blocked script requests. At 1440×800, switching from Kazakh to Russian could move the Education heading behind the sticky header. The final switcher scrolls the current target back into view when a translation moves it out of view. T-21 confirmed the heading stayed below the header with the URL fragment and Russian button focus preserved.
+
+## Security and dependability
+
+T-13 captured requests and response statuses for the local page, styles, scripts and original illustration. All were first-party resources. It checked character encoding, viewport metadata and the image's explicit empty alternative text for the decorative illustration. T-08 and T-19 verified the absence of a form, public contact link, cookies, browser storage and IndexedDB writes. The site has no application authentication, user input, API keys or other service credentials. Source and evidence are retained in the local Git project and its delivery archive. Public HTTPS, certificate validity and hosted asset paths remain unverified.
+
+## Reproducing the browser checks
+
+The [Playwright runner](evidence/browser-checks.py) requires Python 3.10 or later, Playwright 1.62.0 with Chromium and Firefox, and axe-core 4.11.1. The tools can be installed outside the project. From the project root, provide the path to the installed `axe.min.js`.
+
+```sh
+python docs/evidence/browser-checks.py --axe-core /path/to/axe-core/axe.min.js --quick
+```
+
+The runner starts its own loopback server. Omit `--quick` to regenerate the register, log and screenshots. Use `--chromium` with an executable path for an installed system Chromium. The final evidence used system Chromium and the Playwright Firefox download.

@@ -1,0 +1,4 @@
+URL: pending InfinityFree HTTPS deployment
+Commit: v1.0 (reserved for verified public release)
+Test credentials: not required
+Known limitations: Additional personal biography and public contact are omitted at the owner's request. Public hosting checks, an independent manual walkthrough and teacher review remain pending.
