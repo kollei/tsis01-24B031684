@@ -1,3 +1,3 @@
-Repository URL: pending public GitHub repository
+Repository URL: https://github.com/kollei/tsis01-24B031684
 Vibe-coding platform: OpenAI Codex
 Vibe-coding project URL: pending a shareable link from the owner

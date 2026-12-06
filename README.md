@@ -39,4 +39,4 @@ Keep all eight content sections and all three language buttons discoverable. Swi
 
 ## Release status
 
-Field Notes is published on InfinityFree. The public GitHub repository and final `v1.0` tag are pending. The deployment and testing notes record verification and remaining steps. [Public website](https://aslan.xo.je/) · [Deployment notes](docs/06_deployment.md) · [Test results](docs/04_testing.md)
+Field Notes is published on InfinityFree. The source, coursework and browser evidence are available in the public GitHub repository under `v1.0`. [GitHub release tag](https://github.com/kollei/tsis01-24B031684/tree/v1.0) · [Public website](https://aslan.xo.je/) · [Deployment notes](docs/06_deployment.md) · [Test results](docs/04_testing.md)

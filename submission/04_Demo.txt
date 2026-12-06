@@ -1,4 +1,4 @@
 URL: https://aslan.xo.je/
-Commit: v1.0 (pending public GitHub publication and release tag)
+Commit: v1.0
 Test credentials: not required
 Known limitations: InfinityFree can require JavaScript for the first-visit browser check. Details about extracurricular activities and awards are outside the approved profile. An independent manual walkthrough and teacher review remain pending.

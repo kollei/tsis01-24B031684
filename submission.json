@@ -3,16 +3,19 @@
   "full_name": "Balapash Aslan",
   "group": "Tue, 13 - 16",
   "site_url": "https://aslan.xo.je/",
-  "repo_url": "",
+  "repo_url": "https://github.com/kollei/tsis01-24B031684",
   "release_tag": "v1.0",
   "vibe_platform": "OpenAI Codex",
   "vibe_project_url": "",
-  "languages": ["kk", "ru", "en"],
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
   "has_auth": false,
   "known_limitations": [
     "The student's extracurricular activities and awards are outside the approved public profile. The site presents verified TSIS #01 work, the approved education details, the exploratory DevOps plan and two approved contact channels.",
     "InfinityFree can require JavaScript for its first-visit browser check.",
-    "Public GitHub publication and the final v1.0 tag are pending.",
     "Independent manual testing and teacher supervision feedback pending."
   ]
 }

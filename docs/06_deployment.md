@@ -7,8 +7,8 @@ The student uploaded the contents of `src/` to `htdocs` for the InfinityFree sub
 | Release item | Status |
 | --- | --- |
 | Public InfinityFree URL | `https://aslan.xo.je/`. Verified in Chromium and Firefox. |
-| Public GitHub repository | Pending. Local `main` has meaningful Git commits and can be transferred to a repository named `tsis01-24B031684`. |
-| Final release tag and commit | Reserve `v1.0` for the verified public release with complete URLs. Resolve its full 40-character commit SHA with `git rev-parse v1.0` after tagging. |
+| Public GitHub repository | [`kollei/tsis01-24B031684`](https://github.com/kollei/tsis01-24B031684). |
+| Final release tag and commit | [`v1.0`](https://github.com/kollei/tsis01-24B031684/tree/v1.0) identifies the submitted source and evidence. Use `git rev-parse v1.0` after cloning to obtain its full commit SHA. |
 | Launch date | 6 December 2026 (UTC+5). |
 | Screenshots | [Public desktop](evidence/hosted-desktop-en.png) and [public mobile](evidence/hosted-mobile-kk.png). |
 | Account and authentication | The website uses no sign-in, forms, secrets or server-side code. |
@@ -18,7 +18,6 @@ The student uploaded the contents of `src/` to `htdocs` for the InfinityFree sub
 
 The preflight initially reached InfinityFree's default welcome page. After upload, Chromium and Firefox loaded the Field Notes page and its assets over HTTPS with certificate verification enabled. T-09 exercised all languages on desktop and at 375 px. InfinityFree presents a JavaScript browser check on a fresh session. The English HTML and native section links worked with JavaScript disabled after the browser check. [Hosted verification evidence](evidence/hosted-results.txt)
 
-## Repository release pending
+## Repository release
 
-1. Create an empty public GitHub repository named `tsis01-24B031684` and connect the local Git history to it. The delivery includes a Git bundle that preserves the existing commits. Record the public repository URL in `submission.json` and `02_Source.txt`.
-2. Commit the repository metadata. Tag that commit `v1.0`, push the branch and tag, and capture the full SHA for the student’s submission.
+The tagged release preserves the project history, the launch evidence and the submitter metadata. The public repository provides the commit SHA for the student's own submission. [Tagged source](https://github.com/kollei/tsis01-24B031684/tree/v1.0)
