@@ -2,7 +2,7 @@
 
 ## Architecture
 
-Field Notes is a single static portfolio. The planned InfinityFree release uses the files in `src/` as its web root. The browser reads one semantic HTML document, applies the local stylesheet and runs a small JavaScript language controller with local dictionaries. The English document contains the core content and meaningful navigation on the initial load. The page uses no database, build step, runtime framework, visitor accounts, form endpoint, or external services to render its content.
+Field Notes is a single static portfolio. InfinityFree serves the files in `src/` from the site's web root. The browser reads one semantic HTML document, applies the local stylesheet and runs a small JavaScript language controller with local dictionaries. The English document contains the core content and meaningful navigation on the initial load. The page uses no database, build step, runtime framework, visitor accounts, form endpoint, or external services to render its content.
 
 The page structure has clearly defined responsibilities:
 

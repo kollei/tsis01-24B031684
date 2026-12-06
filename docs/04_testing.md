@@ -4,7 +4,7 @@
 
 On 6 December 2026 (UTC+5), the site was served from `src/` through a loopback Python HTTP server. Playwright drove Chromium 156.0.8078.79 and Firefox 153.0. Both engines exercised Kazakh, Russian and English at 1440 CSS pixels and 375 CSS pixels. The 375-pixel Chromium checks measured the document width and inspected headings for clipping. Each locale check covered the eight required content sections, navigation, page title, description and root language. T-04 tested internal navigation in Chromium and checked the two external HTTPS responses separately through the environment's standard HTTP client.
 
-The [test register](tests.csv) records actual and expected outcomes, run date and evidence. All twelve acceptance criteria have a matching entry. Twenty-one local checks passed. T-09 records FAIL because the assigned InfinityFree subdomain served the hosting provider's welcome page during the 6 December preflight. The hosted Field Notes matrix awaits the upload. The local browser logs and images show the development copy.
+The [test register](tests.csv) records actual and expected outcomes, run date and evidence. All twelve acceptance criteria have a matching entry. Twenty-one local checks passed. T-09 passed on InfinityFree on 6 December, after the student uploaded the site and the public page replaced the default welcome screen. The hosted check covered the three languages and all eight sections in Chromium and Firefox at desktop and 375 px widths. [Hosted evidence](evidence/hosted-results.txt)
 
 | Evidence | What it records |
 | --- | --- |
@@ -12,6 +12,8 @@ The [test register](tests.csv) records actual and expected outcomes, run date an
 | [English desktop](evidence/desktop-en.png) | Desktop home page and language controls after loading the local site. |
 | [Kazakh mobile](evidence/mobile-kk.png) | Kazakh text and language controls at 375 CSS pixels. |
 | [Russian mobile](evidence/mobile-ru-projects.png) | Russian project section at 375 CSS pixels. |
+| [Public English desktop](evidence/hosted-desktop-en.png) | English home page loaded from InfinityFree in Chromium at 1440 CSS pixels. |
+| [Public Kazakh mobile](evidence/hosted-mobile-kk.png) | Kazakh home page loaded from InfinityFree in Chromium at 375 CSS pixels. |
 
 ## Accessibility and usability
 
@@ -23,7 +25,7 @@ In the preserved first output, blocking `content.js` while leaving `app.js` enab
 
 ## Security and dependability
 
-T-13 captured requests and response statuses for the local page, styles, scripts and original illustration. All were first-party resources. It checked character encoding, viewport metadata and the image's explicit empty alternative text for the decorative illustration. T-08 compared the contact links with the approved Telegram and GitHub destinations in all three languages and in the English fallback. T-08 and T-19 verified there were no forms, cookies, browser storage entries or IndexedDB writes. Opening one of the contact links takes the visitor to the external service. The site has no application authentication, user input, API keys or other service credentials. Source and evidence are retained in the local Git project and its delivery archive. Public HTTPS, certificate validity and hosted asset paths remain unverified.
+T-13 captured requests and response statuses for the local page, styles, scripts and original illustration. All were first-party resources. It checked character encoding, viewport metadata and the image's explicit empty alternative text for the decorative illustration. T-08 compared the contact links with the approved Telegram and GitHub destinations in all three languages and in the English fallback. T-08 and T-19 verified there were no forms, cookies, browser storage entries or IndexedDB writes in the local application. Opening one of the contact links takes the visitor to the external service. The site has no application authentication, user input, API keys or other service credentials. The public HTML, CSS and JavaScript matched the source. The WebP loaded over HTTPS and decoded at its intended size. T-09 validated HTTPS with certificate checks enabled. InfinityFree uses its own initial JavaScript browser check. The native English fallback worked with application scripts disabled after that host check. [Hosted evidence](evidence/hosted-results.txt)
 
 ## Reproducing the browser checks
 

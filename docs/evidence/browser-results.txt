@@ -1,6 +1,6 @@
 Field Notes browser verification — 2026-12-06 (UTC+5)
 Scope: local Python static server, Chromium and Firefox via Playwright.
-Local screenshots document the browser checks. InfinityFree and a second human walkthrough require separate evidence.
+Local screenshots document the browser checks. The hosted matrix is recorded separately in hosted-results.txt. A second person's walkthrough remains pending.
 
 T-01 PASS [language] — Balapash Aslan | Дала жазбалары; 8 populated sections, navigation and description verified; lang=kk
 T-02 PASS [language] — Balapash Aslan | Полевые заметки; 8 populated sections, navigation and description verified; lang=ru
@@ -10,7 +10,7 @@ T-05 PASS [responsive] — scroll width / viewport width (CSS px): en 375/375, k
 T-06 PASS [accessibility] — Skip link focused visibly and targeted #main; Tab and Enter selected Kazakh with pressed state. At 375 px the focus order followed the visible layout: brand, KK/RU/EN controls, navigation
 T-07 PASS [privacy-content] — Verified approved name, KBTU, Computer Science and School No. 67; student ID and group absent from site source; no private identifier patterns in locale snapshots
 T-08 PASS [privacy-contact] — Approved Telegram and GitHub destinations and localized privacy copy verified in all three languages; no contact form or personal-data inputs. The same contact links and privacy information remained available with JavaScript disabled
-T-09 FAIL [deployed-site] — Hosting preflight on 6 December: Chromium reached the default InfinityFree welcome page at https://aslan.xo.je/ with zero Field Notes sections. The full hosted check awaits upload.
+T-09 PASS [deployed-site] — The uploaded site at https://aslan.xo.je/ passed in Chromium and Firefox at 1440 and 375 px in all three languages. See hosted-results.txt.
 T-10 PASS [graceful-failure] — English HTML, metadata and all 8 sections read without scripts; native #projects navigation worked
 T-11 PASS [language-navigation] — #education remained in the URL for KK, RU and EN
 T-12 PASS [maintainability] — 12 criteria mapped; working source, documentation and editable diagrams located

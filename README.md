@@ -39,4 +39,4 @@ Keep all eight content sections and all three language buttons discoverable. Swi
 
 ## Release status
 
-The local repository and site are prepared for owner-managed release. The public GitHub repository, InfinityFree deployment, and final `v1.0` tag require publication URLs and hosted verification. See [deployment notes](docs/06_deployment.md) for the release sequence and [testing notes](docs/04_testing.md) for observed results.
+Field Notes is published on InfinityFree. The public GitHub repository and final `v1.0` tag are pending. The deployment and testing notes record verification and remaining steps. [Public website](https://aslan.xo.je/) · [Deployment notes](docs/06_deployment.md) · [Test results](docs/04_testing.md)

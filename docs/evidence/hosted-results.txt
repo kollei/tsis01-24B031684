@@ -1,0 +1,27 @@
+Field Notes public verification — 6 December 2026, UTC+5
+Entry point: https://aslan.xo.je/
+Hosting provider: InfinityFree
+T-09 / AC-09: PASS
+
+Chromium 156.0.8078.79 — 1440 × 1000 and 375 × 812 — PASS
+Firefox 153.0 — 1440 × 1000 and 375 × 812 — PASS
+For each browser and viewport, Kazakh, Russian and English updated the
+visible sections, root language, selected control and page metadata.
+All eight sections appeared. Section links worked. Changing languages at
+Education retained #education. No horizontal overflow, failed application
+requests, mixed-content resources or JavaScript errors were observed.
+
+HTTPS certificate verification stayed enabled. The Firefox run used an
+isolated profile that trusts the environment's existing proxy CA.
+The HTML, CSS and both JavaScript responses matched the submission source
+byte for byte. The artwork returned HTTPS 200 as a 1080 × 880 WebP and
+decoded successfully. The observed image response differed from the local
+WebP encoding by a mean of 1.154 RGB levels on a 0–255 scale.
+The approved Telegram and GitHub URLs were present in all three languages.
+Independent HTTPS requests to both contact destinations returned 200.
+
+Keyboard verification: Tab revealed the skip link, and Enter focused main.
+Fallback: after InfinityFree's initial browser check, the same browser
+session loaded English HTML and the native Project anchor with scripts
+disabled. A first visit may require the host's JavaScript browser check.
+Desktop and mobile evidence: hosted-desktop-en.png and hosted-mobile-kk.png.
