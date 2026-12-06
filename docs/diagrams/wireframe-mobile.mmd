@@ -1,7 +1,6 @@
 flowchart TB
-    brand["Field Notes"]
+    brand["Field Notes   |   KK · RU · EN"]
     navigation["Section navigation · wraps as needed"]
-    langs["KK · RU · EN · always visible"]
     intro["Introduction<br/>Text, available action, supporting panel"]
     education["Education"]
     subjects["Subjects and evidence"]
@@ -11,6 +10,6 @@ flowchart TB
     contact["Contact"]
     privacy["Privacy"]
 
-    brand ~~~ navigation ~~~ langs ~~~ intro
+    brand ~~~ navigation ~~~ intro
     intro ~~~ education ~~~ subjects ~~~ activities
     activities ~~~ projects ~~~ plans ~~~ contact ~~~ privacy

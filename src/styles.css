@@ -95,7 +95,7 @@ a {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.15rem clamp(0.7rem, 2vw, 1.85rem);
 }
@@ -115,6 +115,10 @@ a {
 .footer-layout a:hover {
   color: var(--evergreen);
   text-decoration: underline;
+}
+
+.language-picker {
+  justify-self: center;
 }
 
 .languages {
@@ -313,7 +317,8 @@ h1 {
   padding-inline-start: 1.18rem;
 }
 
-.education-details {
+.education-details,
+.project-details {
   display: grid;
   gap: 0.8rem;
 }
@@ -323,8 +328,12 @@ h1 {
   font-size: 0.9rem;
 }
 
-.education-details dd {
+.education-details dd,
+.project-details dd {
   margin-inline-start: 0;
+}
+
+.education-details dd {
   font-weight: 650;
 }
 
@@ -338,12 +347,40 @@ h1 {
   color: var(--white);
 }
 
-.featured-card h2 {
+.featured-card h2,
+.project-details dt {
   color: var(--lime);
 }
 
-.featured-card p {
+.project-details dt {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.featured-card p,
+.project-details dd {
   color: #dbe7dc;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.contact-links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.36rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.contact-links a:hover {
+  text-decoration: underline;
 }
 
 .privacy-card {
@@ -375,6 +412,10 @@ h1 {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.15rem 0.75rem;
     padding-block: 0.55rem 0.26rem;
+  }
+
+  .language-picker {
+    justify-self: end;
   }
 
   .site-nav {

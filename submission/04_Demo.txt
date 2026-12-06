@@ -1,4 +1,4 @@
 URL: pending InfinityFree HTTPS deployment
 Commit: v1.0 (reserved for verified public release)
 Test credentials: not required
-Known limitations: Additional personal biography and public contact are omitted at the owner's request. Public hosting checks, an independent manual walkthrough and teacher review remain pending.
+Known limitations: The profile shows approved education, coursework, DevOps plans and public Telegram and GitHub links. Details about extracurricular activities and awards are outside the approved profile. Public hosting checks, an independent manual walkthrough and teacher review remain pending.

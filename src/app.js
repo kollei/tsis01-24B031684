@@ -10,6 +10,7 @@ const languageStatus = document.querySelector('.language-status');
 
 function setLanguage(locale) {
   const copy = fieldNotesContent[locale];
+  // A translation can move the current heading behind the sticky header.
   const fragment = document.getElementById(location.hash.slice(1));
   const fragmentTop = fragment?.getBoundingClientRect().top;
   const fragmentWasVisible = fragmentTop >= header.getBoundingClientRect().bottom && fragmentTop < innerHeight;
@@ -37,6 +38,7 @@ function setLanguage(locale) {
 }
 
 function enableLanguageSwitcher() {
+  // Leave the static English page usable if the translation file is unavailable.
   if (typeof fieldNotesContent === 'undefined') {
     return;
   }

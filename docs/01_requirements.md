@@ -6,7 +6,7 @@ Field Notes is a personal academic portfolio for the KBTU course instructor, cla
 
 ## Scope
 
-One responsive, publicly readable portfolio page covers the introduction, education, selected subjects, activities and achievements, project evidence, plans, contact, and privacy. It uses in-page navigation, local assets, and display-language controls. English is the initial language. Kazakh and Russian have the same section structure and metadata. The student approved the public display name Balapash Aslan, the Computer Science major at KBTU and previous School No. 67. The student chose to omit additional profile details and public contact information. The page uses available course or project evidence for the learning, activity and plans areas and states that a public contact channel is unavailable.
+One responsive, publicly readable portfolio page covers the introduction, education, selected learning, activities and achievements, project evidence, plans, contact, and privacy. It uses in-page navigation, local assets, and display-language controls. English is the initial language. Kazakh and Russian have the same section structure and metadata. The student approved the public display name Balapash Aslan, the Computer Science major at KBTU, previous School No. 67, an exploratory interest in a DevOps career and two public contact links. The learning section presents actual course outputs, and the activities section describes work on TSIS #01. Additional biography remains outside the student's chosen public profile.
 
 The release target is an InfinityFree free subdomain served over HTTPS. The local preview supports development and testing. The course submission also requires the named public GitHub repository, populated `submission.json`, a `v1.0` release and the Microsoft Forms response. The release gates are tracked in [Deployment](06_deployment.md) and [Checkpoints](08_checkpoints.md).
 
@@ -16,7 +16,7 @@ Authentication, forms, analytics, a database, grades, personal documents, privat
 
 | Risk | Impact | Response |
 | --- | --- | --- |
-| Some personal details are omitted by the student's choice | The site cannot provide a public contact channel or a full account of extracurricular activities and career plans | Publish the approved profile facts and use verifiable course or project context elsewhere. Record those limitations for the submission. |
+| Some personal details are omitted by the student's choice | The activities section does not describe extracurricular work or awards | Publish the approved profile, DevOps interest and contact links. Use verifiable course or project context for the learning and activities sections. |
 | Translations drift as copy changes | Visitors miss information or misunderstand the controls | Use a shared structure and consistent content keys. Check all three languages, section links, language attributes and metadata after copy changes. |
 | Long labels and narrow screens | Navigation or language options become inaccessible | Use wrapping layouts, avoid fixed content widths and verify all three languages at 375 px. |
 | Sensitive content enters public source | The content remains retrievable from Git history | Review the staged source, documents, images and history before publication. Keep account credentials and sensitive information out of the workspace deliverables. |
@@ -50,7 +50,7 @@ The [requirements register](requirements.csv) is the working list for functional
 | High | 1 | Design sitemap, wireframes, language interaction and component boundaries | Editable diagrams and [Design](03_design.md) |
 | High | 1 | Build the first usable HTML/CSS/JS prototype with all eight sections and three languages | Initial prompt, prototype snapshot and source |
 | High | 1 | Verify anchors, translation, metadata, keyboard navigation and narrow layouts | Early browser results |
-| High | 1 | Confirm public profile details and contact preference with the student | Approved education details and chosen omission of public contact |
+| High | 1 | Confirm public profile details and contact preference with the student | Approved education details, exploratory DevOps plan and two contact links |
 | High | 2 | Review security, content omissions, dependencies, cross-browser behavior and fallback | Review disposition, fixes and test results |
 | High | 2 | Run a task-based session with another person and record their observations | Manual session and any resulting changes |
 | High | 2 | Upload to InfinityFree and validate the public HTTPS site on desktop and mobile | Hosted test evidence and launch record |

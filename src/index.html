@@ -14,13 +14,7 @@
   <header class="site-header">
     <div class="container header-layout">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span data-copy="brand">Field Notes</span></a>
-      <nav class="site-nav" aria-label="Main navigation" data-label="navigation">
-        <a href="#education" data-copy="navEducation">Education</a>
-        <a href="#subjects" data-copy="navSubjects">Learning</a>
-        <a href="#projects" data-copy="navProjects">Project</a>
-        <a href="#contact" data-copy="navContact">Contact</a>
-      </nav>
-      <div>
+      <div class="language-picker">
         <p class="language-status">Language switching is unavailable. This page is in English.</p>
         <div class="languages" role="group" aria-label="Website language" data-label="language" hidden>
           <button type="button" data-testid="lang-kk" data-locale="kk" lang="kk" aria-pressed="false">Қазақша</button>
@@ -28,6 +22,12 @@
           <button type="button" data-testid="lang-en" data-locale="en" lang="en" aria-pressed="true">English</button>
         </div>
       </div>
+      <nav class="site-nav" aria-label="Main navigation" data-label="navigation">
+        <a href="#education" data-copy="navEducation">Education</a>
+        <a href="#subjects" data-copy="navSubjects">Learning</a>
+        <a href="#projects" data-copy="navProjects">Project</a>
+        <a href="#contact" data-copy="navContact">Contact</a>
+      </nav>
     </div>
   </header>
 
@@ -56,38 +56,46 @@
 
       <section class="card" id="subjects" data-section="subjects" aria-labelledby="subjects-title">
         <h2 id="subjects-title" data-copy="subjectsTitle">Selected learning</h2>
-        <p data-copy="subjectsText">The project applies three topics covered by the course assignment.</p>
+        <p data-copy="subjectsText">Three examples of work from the Software Engineering course.</p>
         <ul>
-          <li data-copy="subjectOne">Requirements and acceptance criteria</li>
-          <li data-copy="subjectTwo">Software design and UML</li>
-          <li data-copy="subjectThree">Testing and release preparation</li>
+          <li data-copy="subjectOne">User stories link to acceptance criteria and browser tests.</li>
+          <li data-copy="subjectTwo">Wireframes show the desktop and mobile layouts. A UML diagram shows how the language changes.</li>
+          <li data-copy="subjectThree">Browser tests check all three languages and the mobile layout.</li>
         </ul>
       </section>
 
       <section class="card" id="activities" data-section="activities" aria-labelledby="activities-title">
         <h2 id="activities-title" data-copy="activitiesTitle">Activities and achievements</h2>
-        <p data-copy="activitiesText">This edition focuses on the coursework and the portfolio itself.</p>
+        <p data-copy="activitiesText">For TSIS #01 I built this portfolio with help from Codex. The project records include the first prototype, design decisions and test results.</p>
       </section>
 
       <section class="card featured-card" id="projects" data-section="projects" aria-labelledby="projects-title">
         <h2 id="projects-title" data-copy="projectsTitle">Project</h2>
         <h3 data-copy="projectName">Field Notes website</h3>
-        <p data-copy="projectText">This page is the working example. It offers the same content in Kazakh, Russian and English, with responsive layouts and keyboard navigation.</p>
+        <p data-copy="projectText">A one-page portfolio that works in Kazakh, Russian and English on a phone or a desktop.</p>
+        <dl class="project-details">
+          <div><dt data-copy="projectBuildLabel">How it works</dt><dd data-copy="projectBuildText">HTML holds the sections, CSS adapts the layout, and JavaScript applies the selected translation.</dd></div>
+          <div><dt data-copy="projectFixLabel">What changed</dt><dd data-copy="projectFixText">The section heading stays visible when changing languages, even if the new text takes up less space.</dd></div>
+        </dl>
       </section>
 
       <section class="card" id="plans" data-section="plans" aria-labelledby="plans-title">
         <h2 id="plans-title" data-copy="plansTitle">Next steps</h2>
-        <p data-copy="plansText">The next project milestone is to verify the public release in all three languages and incorporate feedback from a visitor.</p>
+        <p data-copy="plansText">I’m considering a career in DevOps and want to explore it before deciding whether it’s the right path for me.</p>
       </section>
 
       <section class="card" id="contact" data-section="contact" aria-labelledby="contact-title">
         <h2 id="contact-title" data-copy="contactTitle">Contact</h2>
-        <p data-copy="contactText">A public contact link is currently unavailable.</p>
+        <p data-copy="contactText">Message me on Telegram or visit my GitHub profile.</p>
+        <div class="contact-links">
+          <a href="https://t.me/kukinj" rel="noreferrer">Telegram</a>
+          <a href="https://github.com/kollei" rel="noreferrer">GitHub</a>
+        </div>
       </section>
 
       <section class="card privacy-card" id="privacy" data-section="privacy" aria-labelledby="privacy-title">
         <h2 id="privacy-title" data-copy="privacyTitle">Privacy</h2>
-        <p data-copy="privacyText">This website has no accounts, analytics or contact form. The language switcher keeps your choice only for the current page.</p>
+        <p data-copy="privacyText">This website has no accounts, analytics or contact form. Your language choice lasts only while this page is open. Telegram and GitHub handle data under their own privacy policies.</p>
       </section>
     </div>
   </main>

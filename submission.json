@@ -10,7 +10,7 @@
   "languages": ["kk", "ru", "en"],
   "has_auth": false,
   "known_limitations": [
-    "Only the approved name, major and previous school appear in the personal profile. Personal interests, activities, achievements, future career plans and public contact are omitted at the student's request.",
+    "The student's extracurricular activities and awards are outside the approved public profile. The site presents verified TSIS #01 work, the approved education details, the exploratory DevOps plan and two approved contact channels.",
     "InfinityFree deployment and hosted checks pending.",
     "Independent manual testing and teacher supervision feedback pending."
   ]
