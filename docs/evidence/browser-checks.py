@@ -7,7 +7,9 @@ import threading
 from datetime import datetime, timedelta, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlparse
+from urllib.request import Request, urlopen
 
 from playwright.sync_api import sync_playwright
 
@@ -16,6 +18,7 @@ REPO = Path(__file__).resolve().parents[2]
 EVIDENCE = REPO / 'docs/evidence'
 SECTIONS = ('intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy')
 LANGS = ('en', 'kk', 'ru')
+PUBLIC_CONTACT_LINKS = {'https://t.me/kukinj', 'https://github.com/kollei'}
 LOCALES = {
     'kk': re.compile('[ӘҒҚҢӨҰҮҺІәғқңөұүһі]'),
     'ru': re.compile('[А-Яа-яЁё]'),
@@ -89,6 +92,21 @@ def local_language(page, origin, lang):
     return f'{current["title"]}; 8 populated sections, navigation and description verified; lang={lang}'
 
 
+def external_https_result(href):
+    request = Request(href, headers={'User-Agent': 'Field Notes coursework link check'})
+    try:
+        connection = urlopen(request, timeout=8)
+    except HTTPError as error:
+        connection = error
+    with connection as response:
+        destination = urlparse(response.url)
+        assert destination.scheme == 'https', response.url
+        if response.status == 429:
+            return f'{destination.hostname}: HTTP 429, profile content unverified'
+        assert 200 <= response.status < 300, f'HTTP {response.status} for {href}'
+        return f'{destination.hostname}: HTTP {response.status}'
+
+
 def nav(page, origin):
     page.goto(origin)
     links = page.locator('nav a[href^="#"]').all()
@@ -101,14 +119,11 @@ def nav(page, origin):
         assert urlparse(page.url).fragment == fragment[1:], fragment
         assert page.locator(fragment).is_visible(), fragment
         targets.append(fragment)
-    external = []
-    for href in page.locator('main a[href^="https://"]').evaluate_all('(links) => links.map(a => a.href)'):
-        response = page.request.get(href, timeout=8000, fail_on_status_code=False)
-        assert response.ok, f'{response.status} for {href}'
-        assert response.url.startswith('https://'), response.url
-        external.append(urlparse(response.url).hostname)
+    external_links = page.locator('main a[href^="https://"]').evaluate_all('(links) => links.map(a => a.href)')
+    external = [external_https_result(href) for href in external_links]
     assert page.locator('a[href="#"]').count() == 0
-    return f'{len(targets)} navigation link(s) verified ({", ".join(targets)}); {len(external)} external evidence/contact link(s) verified'
+    external_result = ', '.join(external) or 'no external links'
+    return f'{len(targets)} navigation link(s) verified ({", ".join(targets)}); HTTPS destinations: {external_result}'
 
 
 def fits_page(page):
@@ -159,6 +174,29 @@ def keyboard(page, origin):
     raise AssertionError('Kazakh control was not reached by Tab')
 
 
+def mobile_keyboard_order(page, origin):
+    page.goto(origin)
+    first_controls = (
+        page.locator('.skip-link'),
+        page.locator('.site-header .brand'),
+        *(page.get_by_test_id(f'lang-{lang}') for lang in ('kk', 'ru', 'en')),
+        page.locator('nav a[href="#education"]'),
+    )
+    boxes = []
+    for control in first_controls:
+        page.keyboard.press('Tab')
+        assert control.evaluate('(element) => element === document.activeElement'), control
+        assert control.evaluate("(element) => element.matches(':focus-visible')"), control
+        box = control.bounding_box()
+        assert box and box['x'] >= 0 and box['y'] >= 0, box
+        boxes.append(box)
+
+    header_row = boxes[1:5]
+    assert all(left['x'] < right['x'] for left, right in zip(header_row, header_row[1:])), header_row
+    assert boxes[-1]['y'] >= max(box['y'] + box['height'] for box in header_row), boxes
+    return 'At 375 px the focus order followed the visible layout: brand, KK/RU/EN controls, navigation'
+
+
 def content(page, origin):
     page.goto(origin)
     approved = (REPO / 'docs/02_content_privacy.md').read_text(encoding='utf-8')
@@ -183,24 +221,33 @@ def content(page, origin):
     return 'Verified approved name, KBTU, Computer Science and School No. 67; student ID and group absent from site source; no private identifier patterns in locale snapshots'
 
 
+def contact_copy(page):
+    contact = page.locator('[data-section="contact"]')
+    privacy = page.locator('[data-section="privacy"]')
+    links = contact.locator('a[href]').evaluate_all('(links) => links.map(a => a.getAttribute("href"))')
+    assert len(links) == len(PUBLIC_CONTACT_LINKS) and set(links) == PUBLIC_CONTACT_LINKS, links
+    assert len(contact.inner_text().strip()) > 20
+    assert len(privacy.inner_text().strip()) > 20
+    assert page.locator('form, input, textarea').count() == 0
+    return (contact.inner_text(), privacy.inner_text())
+
+
 def contact_privacy(page, origin):
     page.goto(origin)
-    results = {}
+    results = []
     for lang in LANGS:
         switch(page, lang)
-        contact = page.locator('[data-section="contact"]')
-        privacy = page.locator('[data-section="privacy"]')
-        links = contact.locator('a[href]').evaluate_all('(links) => links.map(a => a.getAttribute("href"))')
-        assert all(href.startswith('https://') or href.startswith('#') for href in links), links
-        assert len(contact.inner_text().strip()) > 20
-        assert len(privacy.inner_text().strip()) > 20
-        assert page.locator('form, input, textarea').count() == 0
-        results[lang] = dict(contact=contact.inner_text(), privacy=privacy.inner_text(), links=links)
-    assert len({data['contact'] for data in results.values()}) == 3
-    assert len({data['privacy'] for data in results.values()}) == 3
-    professional = sorted({link for data in results.values() for link in data['links'] if link.startswith('https://')})
-    assert not professional, 'The student requested no public contact details'
-    return 'Localized contact status and privacy present in all 3 languages; no public contact links, form or personal-data inputs'
+        results.append(contact_copy(page))
+    assert len({contact for contact, _ in results}) == len(LANGS)
+    assert len({privacy for _, privacy in results}) == len(LANGS)
+    return 'Approved Telegram and GitHub destinations and localized privacy copy verified in all three languages; no contact form or personal-data inputs'
+
+
+def fallback_contact_privacy(page, origin):
+    page.goto(origin)
+    assert page.locator('html').get_attribute('lang') == 'en'
+    contact_copy(page)
+    return 'The same contact links and privacy information remained available with JavaScript disabled'
 
 
 def site_assets(page, origin):
@@ -428,9 +475,19 @@ def main():
             run(f'T-{number:02}', f'AC-{number:02}', 'language', f'Open the site and select {lang.upper()}; inspect visible copy and metadata', 'All eight sections, navigation and metadata use the selected language', lambda locale=lang: c(lambda page, url: local_language(page, url, locale)))
         run('T-04', 'AC-04', 'navigation', 'Follow each in-page navigation and published external link', 'Internal targets are unique and available; external destinations are reachable over HTTPS', lambda: c(nav))
         run('T-05', 'AC-05', 'responsive', 'At 375 CSS px, select each language and measure scroll width', 'Controls and sections are visible; no horizontal overflow', lambda: c(mobile, viewport={'width': 375, 'height': 812}))
-        run('T-06', 'AC-06', 'accessibility', 'Use Tab and Enter for the skip link and Kazakh language control', 'Focus is visible, skip reaches main and pressed state updates', lambda: c(keyboard))
+        def keyboard_results():
+            desktop_result = c(keyboard)
+            mobile_result = c(mobile_keyboard_order, viewport={'width': 375, 'height': 812})
+            return f'{desktop_result}. {mobile_result}'
+
+        run('T-06', 'AC-06', 'accessibility', 'Use Tab and Enter on desktop; compare Tab order with the 375 px layout', 'Focus is visible, skip reaches main, pressed state updates and mobile focus follows visual order', keyboard_results)
         run('T-07', 'AC-07', 'privacy-content', 'Cross-check all locale snapshots with the approved content inventory', 'Published facts are supported; private values are absent', lambda: c(content))
-        run('T-08', 'AC-08', 'privacy-contact', 'Inspect contact, privacy copy and form fields in all locales', 'Each locale has contact status or a safe link plus a privacy statement', lambda: c(contact_privacy))
+        def contact_results():
+            translated_result = c(contact_privacy)
+            fallback_result = c(fallback_contact_privacy, js=False)
+            return f'{translated_result}. {fallback_result}'
+
+        run('T-08', 'AC-08', 'privacy-contact', 'Inspect contact links, privacy copy and form fields in all languages and in the no-script fallback', 'Only the approved Telegram and GitHub links are published; privacy copy remains visible and the site contains no form', contact_results)
         def deployed():
             metadata = json.loads((REPO / 'submission.json').read_text(encoding='utf-8'))
             url = metadata.get('site_url', '')

@@ -2,7 +2,7 @@
 
 ## Execution scope
 
-The site was served from `src/` on the Cloud computer through a loopback Python HTTP server. Playwright drove Chromium 156.0.8078.79 and Firefox 153.0. Both engines exercised Kazakh, Russian and English at 1440 CSS pixels and 375 CSS pixels. The 375-pixel Chromium checks measured the document width and inspected headings for clipping. Each locale check covered the eight required content sections, navigation, page title, description and root language.
+On 6 December 2026 (UTC+5), the site was served from `src/` through a loopback Python HTTP server. Playwright drove Chromium 156.0.8078.79 and Firefox 153.0. Both engines exercised Kazakh, Russian and English at 1440 CSS pixels and 375 CSS pixels. The 375-pixel Chromium checks measured the document width and inspected headings for clipping. Each locale check covered the eight required content sections, navigation, page title, description and root language. T-04 tested internal navigation in Chromium and checked the two external HTTPS responses separately through the environment's standard HTTP client.
 
 The [test register](tests.csv) records actual and expected outcomes, run date and evidence. All twelve acceptance criteria have a matching entry. Twenty-one local checks passed. The public HTTPS prerequisite check, T-09, is recorded as FAIL because no InfinityFree deployment was performed for this local delivery. Its hosted browser checks were not executed. The local browser logs and images show the development copy.
 
@@ -15,7 +15,7 @@ The [test register](tests.csv) records actual and expected outcomes, run date an
 
 ## Accessibility and usability
 
-T-06 used keyboard events to tab to the visible skip link, move focus to the main landmark, then tab to the Kazakh button and activate it. The selected language updated the root language and the button's programmatic pressed state. T-14 ran axe-core 4.11.1 checks tagged WCAG 2.0 or 2.1 A and AA against the desktop English page. Browser automation covers the listed rules and interactions. A second person's independent walkthrough remains pending. The record includes no fabricated participant, feedback or teacher approval.
+T-06 used keyboard events to tab to the visible skip link, move focus to the main landmark, then tab to the Kazakh button and activate it. The selected language updated the root language and the button's programmatic pressed state. At 375 pixels, the tab order followed the visual layout from the brand to the three language controls and then to the navigation row. T-14 ran axe-core 4.11.1 checks tagged WCAG 2.0 or 2.1 A and AA against the desktop English page. Browser automation covers the listed rules and interactions. A second person's independent walkthrough remains pending.
 
 ## Defect and correction
 
@@ -23,7 +23,7 @@ In the preserved first output, blocking `content.js` while leaving `app.js` enab
 
 ## Security and dependability
 
-T-13 captured requests and response statuses for the local page, styles, scripts and original illustration. All were first-party resources. It checked character encoding, viewport metadata and the image's explicit empty alternative text for the decorative illustration. T-08 and T-19 verified the absence of a form, public contact link, cookies, browser storage and IndexedDB writes. The site has no application authentication, user input, API keys or other service credentials. Source and evidence are retained in the local Git project and its delivery archive. Public HTTPS, certificate validity and hosted asset paths remain unverified.
+T-13 captured requests and response statuses for the local page, styles, scripts and original illustration. All were first-party resources. It checked character encoding, viewport metadata and the image's explicit empty alternative text for the decorative illustration. T-08 compared the contact links with the approved Telegram and GitHub destinations in all three languages and in the English fallback. T-08 and T-19 verified there were no forms, cookies, browser storage entries or IndexedDB writes. Opening one of the contact links takes the visitor to the external service. The site has no application authentication, user input, API keys or other service credentials. Source and evidence are retained in the local Git project and its delivery archive. Public HTTPS, certificate validity and hosted asset paths remain unverified.
 
 ## Reproducing the browser checks
 

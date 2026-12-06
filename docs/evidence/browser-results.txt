@@ -1,15 +1,15 @@
-Field Notes browser verification — 2026-12-05 (UTC+5)
+Field Notes browser verification — 2026-12-06 (UTC+5)
 Scope: local Python static server, Chromium and Firefox via Playwright.
 Local screenshots document the browser checks. InfinityFree and a second human walkthrough require separate evidence.
 
 T-01 PASS [language] — Balapash Aslan | Дала жазбалары; 8 populated sections, navigation and description verified; lang=kk
 T-02 PASS [language] — Balapash Aslan | Полевые заметки; 8 populated sections, navigation and description verified; lang=ru
 T-03 PASS [language] — Balapash Aslan | Field Notes; 8 populated sections, navigation and description verified; lang=en
-T-04 PASS [navigation] — 4 navigation link(s) verified (#education, #subjects, #projects, #contact); 0 external evidence/contact link(s) verified
+T-04 PASS [navigation] — 4 navigation link(s) verified (#education, #subjects, #projects, #contact); HTTPS destinations: t.me: HTTP 200, github.com: HTTP 200
 T-05 PASS [responsive] — scroll width / viewport width (CSS px): en 375/375, kk 375/375, ru 375/375
-T-06 PASS [accessibility] — Skip link focused visibly and targeted #main; Tab and Enter selected Kazakh with pressed state
+T-06 PASS [accessibility] — Skip link focused visibly and targeted #main; Tab and Enter selected Kazakh with pressed state. At 375 px the focus order followed the visible layout: brand, KK/RU/EN controls, navigation
 T-07 PASS [privacy-content] — Verified approved name, KBTU, Computer Science and School No. 67; student ID and group absent from site source; no private identifier patterns in locale snapshots
-T-08 PASS [privacy-contact] — Localized contact status and privacy present in all 3 languages; no public contact links, form or personal-data inputs
+T-08 PASS [privacy-contact] — Approved Telegram and GitHub destinations and localized privacy copy verified in all three languages; no contact form or personal-data inputs. The same contact links and privacy information remained available with JavaScript disabled
 T-09 FAIL [deployed-site] — Live test blocked. No public InfinityFree HTTPS URL was available.
 T-10 PASS [graceful-failure] — English HTML, metadata and all 8 sections read without scripts; native #projects navigation worked
 T-11 PASS [language-navigation] — #education remained in the URL for KK, RU and EN
