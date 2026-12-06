@@ -492,7 +492,7 @@ def main():
             metadata = json.loads((REPO / 'submission.json').read_text(encoding='utf-8'))
             url = metadata.get('site_url', '')
             if not urlparse(url).hostname:
-                raise AssertionError('Live test blocked. No public InfinityFree HTTPS URL was available.')
+                raise AssertionError('No verified InfinityFree site URL is recorded in submission.json. See docs/06_deployment.md for deployment status.')
             assert urlparse(url).scheme == 'https', f'Public site is not HTTPS: {url}'
             assert firefox, firefox_error
             values = [browser_matrix(engine, url) for engine in (chromium, firefox)]

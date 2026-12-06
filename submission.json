@@ -11,7 +11,7 @@
   "has_auth": false,
   "known_limitations": [
     "The student's extracurricular activities and awards are outside the approved public profile. The site presents verified TSIS #01 work, the approved education details, the exploratory DevOps plan and two approved contact channels.",
-    "InfinityFree deployment and hosted checks pending.",
+    "InfinityFree provisioned https://aslan.xo.je/. Field Notes upload and hosted checks remain pending.",
     "Independent manual testing and teacher supervision feedback pending."
   ]
 }

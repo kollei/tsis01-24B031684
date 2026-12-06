@@ -4,7 +4,7 @@
 
 On 6 December 2026 (UTC+5), the site was served from `src/` through a loopback Python HTTP server. Playwright drove Chromium 156.0.8078.79 and Firefox 153.0. Both engines exercised Kazakh, Russian and English at 1440 CSS pixels and 375 CSS pixels. The 375-pixel Chromium checks measured the document width and inspected headings for clipping. Each locale check covered the eight required content sections, navigation, page title, description and root language. T-04 tested internal navigation in Chromium and checked the two external HTTPS responses separately through the environment's standard HTTP client.
 
-The [test register](tests.csv) records actual and expected outcomes, run date and evidence. All twelve acceptance criteria have a matching entry. Twenty-one local checks passed. The public HTTPS prerequisite check, T-09, is recorded as FAIL because no InfinityFree deployment was performed for this local delivery. Its hosted browser checks were not executed. The local browser logs and images show the development copy.
+The [test register](tests.csv) records actual and expected outcomes, run date and evidence. All twelve acceptance criteria have a matching entry. Twenty-one local checks passed. T-09 records FAIL because the assigned InfinityFree subdomain served the hosting provider's welcome page during the 6 December preflight. The hosted Field Notes matrix awaits the upload. The local browser logs and images show the development copy.
 
 | Evidence | What it records |
 | --- | --- |

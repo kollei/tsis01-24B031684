@@ -1,4 +1,4 @@
-URL: pending InfinityFree HTTPS deployment
+URL: https://aslan.xo.je/ (provisioned, awaiting Field Notes upload and hosted verification)
 Commit: v1.0 (reserved for verified public release)
 Test credentials: not required
 Known limitations: The profile shows approved education, coursework, DevOps plans and public Telegram and GitHub links. Details about extracurricular activities and awards are outside the approved profile. Public hosting checks, an independent manual walkthrough and teacher review remain pending.

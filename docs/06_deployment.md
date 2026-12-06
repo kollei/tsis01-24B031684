@@ -6,13 +6,17 @@ The static release is ready in `src/`. It contains `index.html`, `styles.css`, `
 
 | Release item | Status |
 | --- | --- |
-| Public InfinityFree URL | Pending. The student confirmed they have no hosting account yet. |
+| Public InfinityFree URL | The student provisioned `https://aslan.xo.je/`. Field Notes is awaiting upload to the domain's `htdocs/` directory. |
 | Public GitHub repository | Pending. Local `main` has meaningful Git commits and can be transferred to a repository named `tsis01-24B031684`. |
 | Final release tag and commit | Reserve `v1.0` for the verified public release with complete URLs. Resolve its full 40-character commit SHA with `git rev-parse v1.0` after tagging. |
 | Launch date | Pending public deployment. |
 | Screenshots | Local browser evidence is included. Add InfinityFree screenshots after hosted verification. |
 | Account and authentication | The website uses no sign-in, forms, secrets or server-side code. |
 | Form | Managed by the student. The coursework package was prepared for the student's own submission. |
+
+## Hosting preflight
+
+On 6 December 2026, Chromium 156.0.8078.79 reached the InfinityFree welcome page at the assigned subdomain over HTTPS with certificate verification enabled. After the provider's browser check, the server returned HTTP 200. The heading read “Your domain is ready!” and the page contained none of the portfolio sections. The hosted test requires the upload archive to be extracted so that `index.html` is directly in the domain's `htdocs/` directory.
 
 ## Release sequence
 
