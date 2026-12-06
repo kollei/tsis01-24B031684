@@ -6,6 +6,10 @@ On 6 December 2026 (UTC+5), the site was served from `src/` through a loopback P
 
 The [test register](tests.csv) records actual and expected outcomes, run date and evidence. All twelve acceptance criteria have a matching entry. Twenty-one local checks passed. T-09 passed on InfinityFree on 6 December, after the student uploaded the site and the public page replaced the default welcome screen. The hosted check covered the three languages and all eight sections in Chromium and Firefox at desktop and 375 px widths. [Hosted evidence](evidence/hosted-results.txt)
 
+## Activity update after v1.0
+
+On 6 December, Chromium and Firefox locally displayed the approved activities in all three languages at 1440 px and 375 px. The page fit both widths, contained all eight sections, and showed the new activities in English when JavaScript was disabled. The tagged `v1.0` site is the version represented by T-09 and the hosted screenshots. The activity update is ready for upload and hosted verification. The separate walkthrough with another person still needs a real participant.
+
 | Evidence | What it records |
 | --- | --- |
 | [Browser results](evidence/browser-results.txt) | Outcome and observation for every test, including the launch gap. |

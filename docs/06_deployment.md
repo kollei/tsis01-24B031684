@@ -4,6 +4,8 @@
 
 The student uploaded the contents of `src/` to `htdocs` for the InfinityFree subdomain. The source includes `index.html`, `styles.css`, `content.js`, `app.js` and the original WebP illustration. The site now opens over HTTPS. [Field Notes](https://aslan.xo.je/)
 
+The deployment record describes `v1.0`. A later source update replaces the activities text with the student's approved interests. This update needs `index.html` and `content.js` uploaded to the same `htdocs` directory and a new hosted check.
+
 | Release item | Status |
 | --- | --- |
 | Public InfinityFree URL | `https://aslan.xo.je/`. Verified in Chromium and Firefox. |

@@ -6,7 +6,7 @@ Field Notes is a personal academic portfolio for the KBTU course instructor, cla
 
 ## Scope
 
-One responsive, publicly readable portfolio page covers the introduction, education, selected learning, activities and achievements, project evidence, plans, contact, and privacy. It uses in-page navigation, local assets, and display-language controls. English is the initial language. Kazakh and Russian have the same section structure and metadata. The student approved the public display name Balapash Aslan, the Computer Science major at KBTU, previous School No. 67, an exploratory interest in a DevOps career and two public contact links. The learning section presents actual course outputs, and the activities section describes work on TSIS #01. Additional biography remains outside the student's chosen public profile.
+One responsive, publicly readable portfolio page covers the introduction, education, selected learning, activities and achievements, project evidence, plans, contact, and privacy. It uses in-page navigation, local assets, and display-language controls. English is the initial language. Kazakh and Russian have the same section structure and metadata. The student approved the public display name Balapash Aslan, the Computer Science major at KBTU, previous School No. 67, an exploratory interest in a DevOps career and two public contact links. The learning section presents actual course outputs. The activities section lists the student's approved interests in volleyball, computer games and phone repair.
 
 The release target is an InfinityFree free subdomain served over HTTPS. The local preview supports development and testing. The course submission also requires the named public GitHub repository, populated `submission.json`, a `v1.0` release and the Microsoft Forms response. The release gates are tracked in [Deployment](06_deployment.md) and [Checkpoints](08_checkpoints.md).
 
@@ -16,7 +16,7 @@ Authentication, forms, analytics, a database, grades, personal documents, privat
 
 | Risk | Impact | Response |
 | --- | --- | --- |
-| Some personal details are omitted by the student's choice | The activities section does not describe extracurricular work or awards | Publish the approved profile, DevOps interest and contact links. Use verifiable course or project context for the learning and activities sections. |
+| Personal claims need approval | Details beyond the approved profile may disclose more than the student intended | Use the confirmed education, interests, career direction and approved contact links. Use course evidence in the learning and project sections. |
 | Translations drift as copy changes | Visitors miss information or misunderstand the controls | Use a shared structure and consistent content keys. Check all three languages, section links, language attributes and metadata after copy changes. |
 | Long labels and narrow screens | Navigation or language options become inaccessible | Use wrapping layouts, avoid fixed content widths and verify all three languages at 375 px. |
 | Sensitive content enters public source | The content remains retrievable from Git history | Review the staged source, documents, images and history before publication. Keep account credentials and sensitive information out of the workspace deliverables. |

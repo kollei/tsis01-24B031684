@@ -14,7 +14,7 @@
   ],
   "has_auth": false,
   "known_limitations": [
-    "The student's extracurricular activities and awards are outside the approved public profile. The site presents verified TSIS #01 work, the approved education details, the exploratory DevOps plan and two approved contact channels.",
+    "The public profile includes the student's approved education, activities, exploratory DevOps plan, project work and two contact channels. Awards are outside the approved profile.",
     "InfinityFree can require JavaScript for its first-visit browser check.",
     "Independent manual testing and teacher supervision feedback pending."
   ]

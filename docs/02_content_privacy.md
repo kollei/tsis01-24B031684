@@ -9,7 +9,7 @@ Field Notes is an English, Kazakh and Russian course portfolio. The Lesson 14 br
 | Introduction | Balapash Aslan · Field Notes | Balapash Aslan · Дала жазбалары | Balapash Aslan · Полевые заметки | The student approved the published name. The site introduces the TSIS #01 project in each language. |
 | Education | Education · Computer Science · School No. 67 | Білім · Компьютерлік ғылымдар · № 67 мектеп | Образование · Компьютерные науки · Школа № 67 | The student confirmed KBTU, Computer Science and School No. 67. |
 | Subjects | Selected learning | Оқу тақырыптары | Учебные темы | Three examples evidenced by the project. User stories connect to tests, the wireframes and UML explain the design, and the browser evidence covers all languages and the mobile layout. |
-| Activities | Activities and achievements | Іс-шаралар мен жетістіктер | Мероприятия и достижения | The section describes the original prototype, design decisions and test results from TSIS #01. Additional personal activities and achievements are outside the supplied profile. |
+| Activities | Playing volleyball, computer games and repairing phones | Волейбол ойнау, компьютерлік ойындар, телефон жөндеу | Волейбол, компьютерные игры, ремонт телефонов | The student supplied and approved these personal activities for all three languages. |
 | Projects | Project | Жоба | Проект | The original TSIS #01 portfolio, its static implementation and the fix for an anchored heading moving behind the header during a language switch. |
 | Plans | Next steps | Келесі қадамдар | Следующие шаги | The student is considering DevOps and wants to explore the direction before deciding. |
 | Contact | Contact | Байланыс | Связь | The student supplied and approved two public profile links. The same HTTPS destinations are available in each language. |
@@ -19,9 +19,9 @@ Field Notes is an English, Kazakh and Russian course portfolio. The Lesson 14 br
 
 | Classification | Details and handling |
 | --- | --- |
-| Public | Course and university context, the purpose and features of the original website, and project activities supported by the source or testing evidence. The approved profile identifies Balapash Aslan, KBTU Computer Science, and School No. 67, and describes an interest in DevOps. The student also approved the two public contact links. |
+| Public | Course and university context, the purpose and features of the original website, and project activities supported by the source or testing evidence. The approved profile identifies Balapash Aslan, KBTU Computer Science, and School No. 67, and describes an interest in DevOps. The student also approved volleyball, computer games, phone repair and the two public contact links. |
 | Private | Student contact information, home address, grades, personal documents, private photographs, credentials and account recovery details stay out of the website and public project evidence. The approved display name appears on the site. Student ID and group belong in required submission metadata only and stay out of the website and site screenshots. |
-| Omitted | Personal information beyond the approved profile, including details about completed subjects, awards and extracurricular activities. Also omit other people’s details, third-party certificates, stock photographs and embedded social widgets. No permission from another person is assumed. |
+| Omitted | Personal information beyond the approved profile, including details about completed subjects and awards. Also omit other people’s details, third-party certificates, stock photographs and embedded social widgets. No permission from another person is assumed. |
 
 ## Assets and permissions
 
