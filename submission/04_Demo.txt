@@ -1,4 +1,4 @@
 URL: https://aslan.xo.je/
 Commit: v1.0
 Test credentials: not required
-Known limitations: InfinityFree can require JavaScript for the first-visit browser check. Awards are outside the approved profile. An independent manual walkthrough and teacher review remain pending.
+Known limitations: InfinityFree can require JavaScript for the first-visit browser check. The 5 December mobile check is recorded in docs/evidence/manual-mobile-check.md. Teacher review is pending. The cache fix awaits deployment.

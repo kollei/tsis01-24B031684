@@ -30,7 +30,7 @@ The first version and implementation prompt are in `docs/evidence/`. `docs/tests
 | `docs/evidence/` | Initial implementation prompt, first prototype, and test evidence |
 | `ai/` | AI prompts, complete recorded responses, and evaluations |
 | `submission/` | Report, source links, AI evidence, demo details, and presentation |
-| `submission.json` | Student and assignment metadata. Publication URLs remain pending. |
+| `submission.json` | Student and assignment metadata, including the public website and repository URLs |
 | `LICENSES.md` | Asset provenance and development tools |
 
 ## Acceptance criteria
@@ -39,4 +39,4 @@ Keep all eight content sections and all three language buttons discoverable. Swi
 
 ## Release status
 
-Field Notes is published on InfinityFree. The source, coursework and browser evidence are available in the public GitHub repository under `v1.0`. [GitHub release tag](https://github.com/kollei/tsis01-24B031684/tree/v1.0) · [Public website](https://aslan.xo.je/) · [Deployment notes](docs/06_deployment.md) · [Test results](docs/04_testing.md)
+Field Notes is published on InfinityFree. The original submission is tagged `v1.0`. The `main` branch carries the later mobile test record and the translation cache fix. [GitHub release tag](https://github.com/kollei/tsis01-24B031684/tree/v1.0) · [Public website](https://aslan.xo.je/) · [Deployment notes](docs/06_deployment.md) · [Test results](docs/04_testing.md)

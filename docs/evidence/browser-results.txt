@@ -1,6 +1,6 @@
 Field Notes browser verification — 2026-12-06 (UTC+5)
 Scope: local Python static server, Chromium and Firefox via Playwright.
-Local screenshots document the browser checks. The hosted matrix is recorded separately in hosted-results.txt. A second person's walkthrough remains pending.
+Local screenshots document the browser checks. The hosted matrix is in hosted-results.txt. The later records for the manual mobile check and cache regression have separate evidence files.
 
 T-01 PASS [language] — Balapash Aslan | Дала жазбалары; 8 populated sections, navigation and description verified; lang=kk
 T-02 PASS [language] — Balapash Aslan | Полевые заметки; 8 populated sections, navigation and description verified; lang=ru

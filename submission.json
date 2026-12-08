@@ -16,6 +16,7 @@
   "known_limitations": [
     "The public profile includes the student's approved education, activities, exploratory DevOps plan, project work and two contact channels. Awards are outside the approved profile.",
     "InfinityFree can require JavaScript for its first-visit browser check.",
-    "Independent manual testing and teacher supervision feedback pending."
+    "The 5 December mobile check was reported by the student. The exact URL, individual steps, phone model and browser version were not recorded.",
+    "Teacher supervision feedback is pending."
   ]
 }

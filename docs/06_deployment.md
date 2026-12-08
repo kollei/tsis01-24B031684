@@ -4,7 +4,7 @@
 
 The student uploaded the contents of `src/` to `htdocs` for the InfinityFree subdomain. The source includes `index.html`, `styles.css`, `content.js`, `app.js` and the original WebP illustration. The site now opens over HTTPS. [Field Notes](https://aslan.xo.je/)
 
-The deployment record describes `v1.0`. A later source update replaces the activities text with the student's approved interests. This update needs `index.html` and `content.js` uploaded to the same `htdocs` directory and a new hosted check.
+The initial deployment record describes `v1.0`. The later activities update was verified on the public site on 8 December. The cache fix requires uploading the revised `content.js` and `index.html` to the same `htdocs` directory. The new page includes the dictionary version in the script URL. When changing the dictionary again, update its version in `index.html` so browsers request the matching copy. [Cache test evidence](evidence/language-cache-check.txt)
 
 | Release item | Status |
 | --- | --- |

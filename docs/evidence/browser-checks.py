@@ -19,6 +19,7 @@ EVIDENCE = REPO / 'docs/evidence'
 SECTIONS = ('intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy')
 LANGS = ('en', 'kk', 'ru')
 PUBLIC_CONTACT_LINKS = {'https://t.me/kukinj', 'https://github.com/kollei'}
+TRANSLATION_SCRIPT_URL = re.compile(r'/content\.js(?:\?.*)?$')
 LOCALES = {
     'kk': re.compile('[ӘҒҚҢӨҰҮҺІәғқңөұүһі]'),
     'ru': re.compile('[А-Яа-яЁё]'),
@@ -304,7 +305,7 @@ def script_failure(page, origin):
 def catalog_failure(page, origin):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.route('**/content.js', lambda route: route.abort('failed'))
+    page.route(TRANSLATION_SCRIPT_URL, lambda route: route.abort('failed'))
     fallback = no_js(page, origin)
     buttons = [page.get_by_test_id(f'lang-{lang}') for lang in ('kk', 'ru')]
     exposed = [button for button in buttons if button.is_visible() and button.is_enabled()]
@@ -323,7 +324,7 @@ def incomplete_catalog(page, origin, *, blank=False):
     replacement = "    contactText: '  ',\n" if blank else ''
     source, removals = re.subn(r"(?m)^    contactText: '[^'\n]+',\n", replacement, source, count=1)
     assert removals == 1, 'Unable to construct incomplete catalog for this test'
-    page.route('**/content.js', lambda route: route.fulfill(body=source, content_type='application/javascript'))
+    page.route(TRANSLATION_SCRIPT_URL, lambda route: route.fulfill(body=source, content_type='application/javascript'))
     fallback = no_js(page, origin)
     assert page.locator('.language-status').is_visible()
     assert all(not page.get_by_test_id(f'lang-{lang}').is_visible() for lang in LANGS)
@@ -532,13 +533,19 @@ def main():
         by_id['T-02']['evidence'] = 'docs/evidence/mobile-ru-projects.png'
         by_id['T-03']['evidence'] = 'docs/evidence/desktop-en.png'
         by_id['T-05']['evidence'] = 'docs/evidence/mobile-kk.png'
-        with (REPO / 'docs/tests.csv').open('w', encoding='utf-8', newline='') as handle:
+        register = REPO / 'docs/tests.csv'
+        recorded_checks = []
+        if register.exists():
+            with register.open(encoding='utf-8', newline='') as handle:
+                recorded_checks = [row for row in csv.DictReader(handle) if row['test_id'] not in by_id]
+        with register.open('w', encoding='utf-8', newline='') as handle:
             writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator='\n')
             writer.writeheader()
             writer.writerows(rows)
+            writer.writerows(recorded_checks)
         lines = [f'Field Notes browser verification — {DATE} (UTC+5)',
             'Scope: local Python static server, Chromium and Firefox via Playwright.',
-            'Local screenshots document the browser checks. InfinityFree and a second human walkthrough require separate evidence.',
+            'Local screenshots document the browser checks. Hosted, manual and cache checks have their own evidence files.',
             '']
         for row in rows:
             lines.append(f'{row["test_id"]} {row["result"]} [{row["category"]}] — {row["actual"]}')

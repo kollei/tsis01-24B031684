@@ -1,5 +1,6 @@
 'use strict';
 
+// Cached v1.0 pages still use activitiesText for the activities paragraph.
 const fieldNotesContent = {
   en: {
     title: 'Balapash Aslan | Field Notes',
@@ -28,6 +29,7 @@ const fieldNotesContent = {
     subjectTwo: 'Wireframes show the desktop and mobile layouts. A UML diagram shows how the language changes.',
     subjectThree: 'Browser tests check all three languages and the mobile layout.',
     activitiesTitle: 'Activities and achievements',
+    activitiesText: 'Playing volleyball, computer games and repairing phones.',
     activityVolleyball: 'Playing volleyball',
     activityGames: 'Computer games',
     activityRepair: 'Repairing phones',
@@ -74,6 +76,7 @@ const fieldNotesContent = {
     subjectTwo: 'Макеттер компьютер мен телефонға арналған орналасуды көрсетеді. UML диаграммасы тіл ауыстыруды сипаттайды.',
     subjectThree: 'Браузердегі сынақтар үш тіл мен мобильді нұсқаны тексереді.',
     activitiesTitle: 'Іс-шаралар мен жетістіктер',
+    activitiesText: 'Волейбол ойнау, компьютерлік ойындар және телефон жөндеу.',
     activityVolleyball: 'Волейбол ойнау',
     activityGames: 'Компьютерлік ойындар',
     activityRepair: 'Телефон жөндеу',
@@ -120,6 +123,7 @@ const fieldNotesContent = {
     subjectTwo: 'Макеты показывают, как страница выглядит на компьютере и телефоне. Диаграмма UML объясняет переключение языка.',
     subjectThree: 'В браузерах проверены все три языка и мобильная версия.',
     activitiesTitle: 'Мероприятия и достижения',
+    activitiesText: 'Волейбол, компьютерные игры и ремонт телефонов.',
     activityVolleyball: 'Волейбол',
     activityGames: 'Компьютерные игры',
     activityRepair: 'Ремонт телефонов',

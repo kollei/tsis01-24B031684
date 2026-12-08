@@ -1,0 +1,25 @@
+Field Notes language cache regression check
+Date: 8 December 2026 (UTC+5)
+
+Public InfinityFree returned HTTP 200 in a fresh Chromium browser. Its HTML and dictionary carried a max-age of 2592000 seconds.
+Before the fix, a v1.0 dictionary with newer HTML and v1.0 HTML with a newer dictionary both reproduced the unavailable-language warning.
+
+After the fix, the route tests served the revised dictionary at /content.js?v=2 and retained the key used by cached v1.0 HTML.
+Each cache scenario checked all three languages, translated activity text and the absence of horizontal overflow.
+
+chromium 156.0.8078.79
+  1440px: fresh HTML with cached unversioned dictionary passed in KK/RU/EN
+  1440px: cached v1.0 HTML with new dictionary passed in KK/RU/EN
+  375px: fresh HTML with cached unversioned dictionary passed in KK/RU/EN
+  375px: cached v1.0 HTML with new dictionary passed in KK/RU/EN
+  missing dictionary: Catalog blocked; unavailable controls hidden or disabled; no script error. English HTML, metadata and all 8 sections read without scripts; native #projects navigation worked
+  missing translation: One required translation missing; fallback status visible and all switches hidden; no script errors. English HTML, metadata and all 8 sections read without scripts; native #projects navigation worked
+  blank translation: One required translation blank; fallback status visible and all switches hidden; no script errors. English HTML, metadata and all 8 sections read without scripts; native #projects navigation worked
+firefox 153.0
+  1440px: fresh HTML with cached unversioned dictionary passed in KK/RU/EN
+  1440px: cached v1.0 HTML with new dictionary passed in KK/RU/EN
+  375px: fresh HTML with cached unversioned dictionary passed in KK/RU/EN
+  375px: cached v1.0 HTML with new dictionary passed in KK/RU/EN
+  missing dictionary: Catalog blocked; unavailable controls hidden or disabled; no script error. English HTML, metadata and all 8 sections read without scripts; native #projects navigation worked
+  missing translation: One required translation missing; fallback status visible and all switches hidden; no script errors. English HTML, metadata and all 8 sections read without scripts; native #projects navigation worked
+  blank translation: One required translation blank; fallback status visible and all switches hidden; no script errors. English HTML, metadata and all 8 sections read without scripts; native #projects navigation worked

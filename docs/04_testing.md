@@ -8,7 +8,15 @@ The [test register](tests.csv) records actual and expected outcomes, run date an
 
 ## Activity update after v1.0
 
-On 6 December, Chromium and Firefox locally displayed the approved activities in all three languages at 1440 px and 375 px. The page fit both widths, contained all eight sections, and showed the new activities in English when JavaScript was disabled. The tagged `v1.0` site is the version represented by T-09 and the hosted screenshots. The activity update is ready for upload and hosted verification. The separate walkthrough with another person still needs a real participant.
+On 6 December, Chromium and Firefox locally displayed the approved activities in all three languages at 1440 px and 375 px. The page fit both widths, contained all eight sections, and showed the new activities in English when JavaScript was disabled. The tagged `v1.0` site is the version represented by T-09 and the hosted screenshots. On 8 December a clean Chromium session loaded the revised activities on InfinityFree in all three languages at both widths.
+
+## Manual mobile check
+
+The student reported that another person used the site in Chrome on a phone on 5 December and encountered no issues. T-23 records the reported result and its scope. The device model, exact link and individual actions were not recorded. [Manual test record](evidence/manual-mobile-check.md)
+
+## Cached translations
+
+On 8 December, both unpatched combinations of older HTML and newer translations, or newer HTML and older translations, reproduced the English fallback warning. The corrected HTML requests `content.js?v=2`. The updated translation dictionary also supplies the activity key used by cached `v1.0` HTML. T-24 verified both cases in Chromium and Firefox at 1440 px and 375 px. The cache fix awaits upload to InfinityFree. [Cache test evidence](evidence/language-cache-check.txt)
 
 | Evidence | What it records |
 | --- | --- |
@@ -21,7 +29,7 @@ On 6 December, Chromium and Firefox locally displayed the approved activities in
 
 ## Accessibility and usability
 
-T-06 used keyboard events to tab to the visible skip link, move focus to the main landmark, then tab to the Kazakh button and activate it. The selected language updated the root language and the button's programmatic pressed state. At 375 pixels, the tab order followed the visual layout from the brand to the three language controls and then to the navigation row. T-14 ran axe-core 4.11.1 checks tagged WCAG 2.0 or 2.1 A and AA against the desktop English page. Browser automation covers the listed rules and interactions. A second person's independent walkthrough remains pending.
+T-06 used keyboard events to tab to the visible skip link, move focus to the main landmark, then tab to the Kazakh button and activate it. The selected language updated the root language and the button's programmatic pressed state. At 375 pixels, the tab order followed the visual layout from the brand to the three language controls and then to the navigation row. T-14 ran axe-core 4.11.1 checks tagged WCAG 2.0 or 2.1 A and AA against the desktop English page. T-23 records the separate mobile check reported by the student.
 
 ## Defect and correction
 
@@ -39,4 +47,4 @@ The [Playwright runner](evidence/browser-checks.py) requires Python 3.10 or late
 python docs/evidence/browser-checks.py --axe-core /path/to/axe-core/axe.min.js --quick
 ```
 
-The runner starts its own loopback server. Omit `--quick` to regenerate the register, log and screenshots. Use `--chromium` with an executable path for an installed system Chromium. The final evidence used system Chromium and the Playwright Firefox download.
+The runner starts its own loopback server. Omit `--quick` to regenerate the automated entries in the register, log and screenshots. The independently recorded mobile and cache checks remain in the register. Use `--chromium` with an executable path for an installed system Chromium. The final evidence used system Chromium and the Playwright Firefox download.
